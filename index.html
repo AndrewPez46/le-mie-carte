@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le mie carte</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
+<meta name="theme-color" content="#ffd23f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141519);--soft:light-dark(#f2f2ef,#202228);--line:light-dark(#dcdcd6,#363941);--ink:light-dark(#17181c,#f3f3ef);--dim:light-dark(#5c5e66,#a9acb6);--band:#ffd23f;--on:#17181c;--acc:light-dark(#1450d8,#86adff);--accon:light-dark(#fff,#0d1a38);--up:light-dark(#0a7a3d,#5fd693);--down:light-dark(#c0261c,#ff8d84)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;padding-bottom:84px;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700}h2{font-size:24px}h3{font-size:18px}p{margin:0}
+.w{max-width:1160px;margin:auto;padding:0 16px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+label{display:block;font-size:14px;color:var(--dim)}label>*{color:var(--ink);margin-top:4px;font-size:16px}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;font-weight:500}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--accon)}button.x{color:var(--down)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+.dim{color:var(--dim)}.s{font-size:14px}.up{color:var(--up)}.down{color:var(--down)}.num{font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.band{background:var(--band);color:var(--on);padding:24px 0}
+.band h1{font-size:clamp(30px,6vw,44px)}.band input,.band select{background:#fff;color:#17181c;border-color:#17181c;color-scheme:light}
+.band .dim{color:#4d4013}.band :focus-visible{outline-color:#17181c}
+.band button.p{background:#17181c;border-color:#17181c;color:#fff}
+main section{padding-block:22px}main section.w{padding:22px 16px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;max-width:150px;text-align:center;padding:14px 2px;color:var(--dim);text-decoration:none;font-size:14px;font-weight:500;border-top:4px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--band)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:20px 14px}
+.card{display:flex;flex-direction:column;text-align:left;border:0;background:none;padding:0;border-radius:10px;font-weight:400;gap:3px;justify-content:flex-start}
+.pic{display:block;width:100%;aspect-ratio:63/88;border-radius:10px;background:var(--soft);overflow:hidden;position:relative;margin-bottom:5px}
+.pic img{width:100%;height:100%;object-fit:contain;display:block;position:relative}
+.pic b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:12px;color:var(--dim);font-weight:500}
+.pic i{position:absolute;right:6px;top:6px;background:var(--band);color:var(--on);font-style:normal;font-weight:600;font-size:14px;padding:1px 9px;border-radius:20px}
+.miss .pic img{filter:grayscale(1);opacity:.4}
+.card strong{font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.vs{display:grid;gap:1px;width:100%;font-size:14px;margin-top:3px}.vs span{display:flex;justify-content:space-between;gap:8px}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px;margin-top:14px}.fig b{display:block;font-size:24px;line-height:1.2}
+.band .up{color:#075c2d}.band .down{color:#a01208}
+.it{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.it .pic{margin:0;border-radius:4px}.it .pic b{font-size:0}.it>div:last-child{text-align:right}
+.it button.t{border:0;background:none;padding:0;min-height:0;text-align:left;font-weight:600}
+.it .row button{min-height:44px;padding:4px 10px;font-size:14px}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--acc)}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:10px 0 24px}
+.sets button{text-align:left;padding:12px 14px;font-weight:400}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(980px,100%);max-width:100%;max-height:100dvh;height:auto;border-radius:14px}
+dialog::backdrop{background:#000a}
+@media(max-width:700px){dialog{height:100dvh;border-radius:0;margin:0;width:100%}}
+.dh{position:sticky;top:0;background:var(--band);color:var(--on);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;z-index:3}
+.dh button{background:#17181c;color:#fff;border:0}
+.db{padding:16px;display:grid;gap:26px}
+.top{display:grid;grid-template-columns:min(40%,240px) minmax(0,1fr);gap:16px}
+.ver{display:grid;gap:8px;margin-top:10px}
+.ver button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;width:100%}
+.ver button[aria-pressed=true]{border:2px solid var(--acc);background:var(--soft)}
+.ver b{font-size:18px}
+.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.cond div{background:var(--soft);border-radius:8px;padding:9px 11px}.cond b{display:block;font-size:19px}
+.cond .man{outline:2px solid var(--acc)}
+.cond input{min-height:44px;margin-top:6px;padding:6px 9px}
+.trend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;margin-top:12px}
+.trend div{text-align:center;font-size:14px}.trend i{display:block;background:var(--acc);border-radius:5px 5px 0 0;margin-top:4px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+svg.ch{display:block;width:100%;height:170px;margin-top:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.chips button{flex:none;min-height:44px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#toast{position:fixed;inset:auto auto 92px 50%;margin:0;border:0;width:max-content;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:8px;z-index:9;max-width:92vw}#toast:empty{display:none}
+.empty{padding:36px 0;max-width:52ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<input type="file" id="cmf" accept=".json,application/json" multiple hidden>
+<nav id="nav" aria-label="Sezioni"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script>
+{
+/* ---------- Costanti ---------- */
+const API='https://api.tcgdex.net/v2/';
+const CONDS=[['MT','Mint'],['NM','Near Mint'],['EX','Excellent'],['GD','Good'],['LP','Light Played'],['PL','Played'],['PO','Poor']];
+// Percentuali di partenza: si cambiano da "Altro"
+const PCT={MT:110,NM:100,EX:85,GD:70,LP:55,PL:40,PO:25};
+const LANGS=[['it','Italiano',5],['en','Inglese',1],['ja','Giapponese',7],['fr','Francese',2],['de','Tedesco',3],['es','Spagnolo',4],['pt','Portoghese',8],['ko','Coreano',10],['zhs','Cinese semplificato',6],['zh','Cinese tradizionale',11]];
+const LC={w:'en',j:'ja',t:'zh-tw'};
+const REGS=[['w','Italiano e inglese'],['j','Giapponese'],['s','Cinese semplificato'],['t','Cinese tradizionale']];
+const RLANG={w:'it',j:'ja',t:'zh',s:'zhs',m:'zhs'};
+// Espansioni in cinese semplificato su Cardmarket (id espansione, nome)
+const CNX=[[6343,"Storming Emergence - Abundant"],[6341,"Storming Emergence - Radiant"],[6342,"Storming Emergence - Verdant"],[6314,"Battle Elite (CSM1.5C)"],[6319,"Shining Synergy - Shower (CSM2aC)"],[6320,"Shining Synergy - Supreme (CSM2bC)"],[6321,"Shining Synergy - Summon (CSM2cC)"],[6313,"Striking Competition (CSM2.5C)"],[6330,"Sun & Moon Promo"],[6297,"Dynamax Clash - Thunder"],[6298,"Dynamax Clash - Flame"],[6288,"Dynamax Tactics (CS1.5C)"],[6279,"Vivid Portrayals - Obsidian (CS2aC)"],[6281,"Vivid Portrayals - Indigo (CS2bC)"],[6276,"Brilliant Counterattack (CS2.5C)"],[6266,"Primordial Arts - Overgrow (CS3aC)"],[6267,"Primordial Arts - Torrent (CS3bC)"],[6265,"Scorching Skies (CS3.5C)"],[6204,"Nine Colors Gathering - Friends (CS4aC)"],[6205,"Nine Colors Gathering - Origin (CS4bC)"],[6252,"Final Flame Dance (CS4.5C)"],[6258,"Brave Stars - Brave"],[6257,"Brave Stars - Charm"],[6248,"Shadow of Glory (CS5.5C)"],[6249,"Azure Shadow - Roar (CS6aC)"],[6250,"Azure Shadow - Pursuit (CS6bC)"],[6247,"Victory Star Guide (CS6.5C)"],[6329,"Sword & Shield Promo"],[6193,"Eternal Birth (CSV1C)"],[6099,"Collect 151"],[6121,"Miracle Journey (CSV2C)"],[6110,"Fearless Terastal (CSV3C)"],[6169,"Bonus Round (CSV4C)"],[6237,"Dark Crystal Blaze (CSV5C)"],[6362,"True Mystery (CSV6C)"],[6416,"Blade Awakening (CSV7C)"],[6001,"Gem Pack"],[6111,"Gem Pack Vol. 2"],[6292,"Gem Pack Vol. 3"],[6328,"Scarlet & Violet Promo"]];
+// Espansioni recenti già note che non sono in cinese semplificato
+const NOTCN=new Set([6409,6425,6427,6443,6455,6517,6569,6601,6704]);
+const FILES='https://downloads.s3.cardmarket.com/productCatalog/';
+const F_PRICE=FILES+'priceGuide/price_guide_6.json',F_PROD=FILES+'productList/products_singles_6.json';
+const RAR={Common:'Comune',Uncommon:'Non comune',Rare:'Rara','Double rare':'Rara doppia','Ultra Rare':'Ultra rara','Illustration rare':'Rara illustrazione','Special illustration rare':'Rara illustrazione speciale','Hyper rare':'Rara iper','Holo Rare':'Rara holo','Rare Holo':'Rara holo','Secret Rare':'Rara segreta','Shiny rare':'Rara cromatica',None:'Senza rarità'};
+const VT={base:'Versione base',normal:'Normale',normale:'Normale',holo:'Holo',olografica:'Holo',reverse:'Reverse holo',metal:'Metallo',metallo:'Metallo',lenticular:'Lenticolare'};
+
+/* ---------- Utilità ---------- */
+const $=s=>document.querySelector(s);
+const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n==null||!isFinite(n)?'n.d.':n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const sgn=n=>(n>0?'+':'')+eur(n);
+const cls=n=>n>0?'up':n<0?'down':'';
+const pc=n=>(n>0?'+':'')+n.toLocaleString('it-IT',{maximumFractionDigits:1})+'%';
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dit=s=>s?s.split('-').reverse().join('/'):'';
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const num=s=>{s=String(s??'').trim().replace(/[€\s]/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=Number(s);return isFinite(n)&&n>=0?n:null};
+const inp=n=>n==null?'':String(n).replace('.',',');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const opt=(a,v)=>a.map(([k,l])=>`<option value="${e(k)}"${k===v?' selected':''}>${e(l)}</option>`).join('');
+let tt;const toast=m=>{const n=$('#toast');n.textContent=m;try{n.hidePopover?.();n.showPopover?.()}catch{}clearTimeout(tt);tt=setTimeout(()=>{n.textContent='';try{n.hidePopover?.()}catch{}},3800)};
+
+/* ---------- Archivio locale (IndexedDB) ---------- */
+let dbp;
+const idb=()=>dbp??=new Promise((ok,ko)=>{const r=indexedDB.open('le-mie-carte',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const kget=async k=>{const d=await idb();return new Promise((ok,ko)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})};
+const kset=async(k,v)=>{const d=await idb();return new Promise((ok,ko)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>ko(t.error)})};
+const blank=()=>({v:1,items:[],wish:[],cards:{},hist:{},tot:[],man:{},pct:{...PCT},last:'',exn:{},auto:false});
+let S=blank();
+const save=async()=>{try{await kset('state',S);return true}catch{toast('Non riesco a salvare in questo browser. Esporta subito un backup da "Altro".');return false}};
+
+/* ---------- Dati delle carte (TCGdex) ---------- */
+const mem=new Map();let act=0;const wait=[];
+const slot=()=>act<8?(act++,Promise.resolve()):new Promise(r=>wait.push(r));
+const free=()=>{const n=wait.shift();n?n():act--};
+async function get(path,fresh){
+  if(!fresh&&mem.has(path))return mem.get(path);
+  const p=(async()=>{await slot();try{
+    for(let i=0;;i++){
+      try{
+        const r=await fetch(API+path,{signal:AbortSignal.timeout(25000)});
+        if(r.status===404)return null;
+        if(!r.ok)throw Error('HTTP '+r.status);
+        return await r.json();
+      }catch(x){if(i>=1)throw x;await new Promise(r=>setTimeout(r,900))}
+    }}finally{free()}})();
+  mem.set(path,p);p.catch(()=>mem.delete(path));return p;
+}
+const q=encodeURIComponent;
+const setOf=c=>c.set?.id??c.id.slice(0,-(String(c.localId).length+1));
+const pic=(u,big)=>typeof u==='string'&&u.startsWith('https://assets.tcgdex.net/')?u+(big?'/high.webp':'/low.webp'):'';
+// Occidentali: catalogo inglese (il più completo) con nomi e immagini italiani dove esistono
+const merge=(en,it)=>{const m=new Map((en||[]).map(c=>[c.id,c]));for(const c of it||[])m.set(c.id,{...m.get(c.id),...c,image:c.image||m.get(c.id)?.image});return[...m.values()]};
+async function list(reg,qs){
+  if(reg!=='w')return await get(LC[reg]+'/cards?'+qs)||[];
+  const[a,b]=await Promise.all([get('en/cards?'+qs),get('it/cards?'+qs)]);return merge(a,b);
+}
+/* Listino e prodotti Cardmarket: file pubblici giornalieri */
+let G=null,P=null; // G={d,m:{id:[...]}}  P={d,l:[[id,nome,espansione]]}
+const GK=['trend','avg30','avg7','avg1','low','avg'];
+const gPrice=id=>{const a=G?.m[id];if(!a)return null;const o={};GK.forEach((k,i)=>{o[k]=a[i];o[k+'-holo']=a[i+6]});return o};
+const age=d=>Math.round((new Date(day()+'T12:00')-new Date(d+'T12:00'))/864e5);
+const fresh=()=>G&&age(G.d)<=1;
+async function takeFile(o){
+  if(o?.version!==1||typeof o.createdAt!=='string')throw 0;const d=o.createdAt.slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(d))throw 0;
+  if(o.compatto&&typeof o.compatto==='object'){const m={};for(const[k,a]of Object.entries(o.compatto))if(/^\d+$/.test(k)&&Array.isArray(a))m[k]=GK.concat(GK).map((_,i)=>good(a[i]));if(Object.keys(m).length<100)throw 0;G={d,m};await kset('guide',G);return'listino'}
+  if(Array.isArray(o.priceGuides)){const m={};for(const x of o.priceGuides){const a=[...GK.map(k=>good(x[k])),...GK.map(k=>good(x[k+'-holo']))];if(a.some(v=>v!=null))m[+x.idProduct]=a}
+    if(Object.keys(m).length<100)throw 0;G={d,m};await kset('guide',G);return'listino'}
+  if(Array.isArray(o.products)){const ok=new Set(CNX.map(x=>x[0]));const l=o.products.filter(x=>ok.has(x.idExpansion)||x.idExpansion>6395&&!NOTCN.has(x.idExpansion)).map(x=>[+x.idProduct,String(x.name),+x.idExpansion]);
+    if(!l.length)throw 0;P={d,l};await kset('prod',P);delete SETS.s;return'catalogo cinese'}
+  throw 0}
+const cnName=x=>S.exn[x]||CNX.find(c=>c[0]===x)?.[1]||'';
+const cnCard=([id,name,x])=>({id:'cm'+id,localId:'',name:name.replace(/\s*\[.*$/,''),det:(name.match(/\[(.*)\]/)||[])[1]||'',set:{id:'x'+x,name:cnName(x)||'Espansione '+x}});
+function cnFull(c){const id=+c.id.slice(2),pr=gPrice(id),v=[{type:'base',thirdParty:{cardmarket:id},pricing:{cardmarket:pr}}];
+  if(pr&&good(pr['trend-holo']))v.push({type:'reverse',thirdParty:{cardmarket:id},pricing:{cardmarket:pr}});return{...c,variants_detailed:v}}
+const mCard=(id,o)=>({id,localId:o.localId,name:o.name,image:'',set:{id:o.setId,name:o.setName,cardCount:{official:o.off,total:o.off}},variants_detailed:[{type:'base',thirdParty:o.pid?{cardmarket:o.pid}:undefined,pricing:{cardmarket:(o.pid&&gPrice(o.pid))||(o.mt?{trend:o.mt}:null)}}]});
+let digital=new Set(),SETS={};
+async function loadSets(reg){
+  if(SETS[reg]&&reg!=='m')return SETS[reg];
+  if(reg==='s'){if(!P)return[];const n=new Map();for(const x of P.l)n.set(x[2],(n.get(x[2])||0)+1);
+    return SETS.s=[...new Set([...Object.keys(S.exn).map(Number),...CNX.map(x=>x[0])])].filter(x=>n.has(x)).sort((a,b)=>a-b).map(x=>({id:'x'+x,name:cnName(x),off:0,tot:n.get(x),ser:'Cinese semplificato'}))}
+  if(reg==='m'){const m=new Map();for(const[k,o]of Object.entries(S.cards))if(k.startsWith('m:'))m.set(o.setId,{id:o.setId,name:o.setName,off:o.off,tot:Math.max(o.off,m.get(o.setId)?.tot||0),ser:'Aggiunte a mano'});return SETS.m=[...m.values()]}
+  const L=LC[reg];
+  const[raw,ita,ser,dig]=await Promise.all([get(L+'/sets'),reg==='w'?get('it/sets'):null,get(L+'/series'),reg==='w'?get('en/series/tcgp'):null]);
+  for(const s of dig?.sets||[])digital.add(s.id);
+  const im=new Map((ita||[]).map(s=>[s.id,s]));
+  const det=await Promise.all((ser||[]).filter(s=>s.id!=='tcgp').map(s=>get(L+'/series/'+q(s.id))));
+  const sn=new Map();det.forEach(d=>d?.sets?.forEach(s=>sn.set(s.id,d.name)));
+  let has=null;if(reg==='t'){has=new Map();for(const c of await get('zh-tw/cards')||[])has.set(setOf(c),(has.get(setOf(c))||0)+1)}
+  return SETS[reg]=(raw||[]).filter(s=>!digital.has(s.id)&&(!has||has.has(s.id))).map(s=>({id:s.id,name:im.get(s.id)?.name||s.name,off:s.cardCount?.official||0,tot:s.cardCount?.total||0,ser:sn.get(s.id)||'Altri'}));
+}
+async function loadSet(reg,id){
+  if(reg==='s'){const x=+id.slice(1);return P&&{id,name:cnName(x)||'Espansione '+x,cards:P.l.filter(p=>p[2]===x).map(cnCard),cardCount:{official:0,total:0}}}
+  if(reg==='m'){const l=Object.entries(S.cards).filter(([k,o])=>k.startsWith('m:')&&o.setId===id).map(([k,o])=>mCard(k.slice(2),o));return l.length?{...l[0].set,cards:l}:null}
+  if(reg!=='w')return get(LC[reg]+'/sets/'+q(id));
+  const[a,b]=await Promise.all([get('en/sets/'+q(id)),get('it/sets/'+q(id))]);
+  if(!a)return b;return b?{...a,name:b.name,cards:merge(a.cards,b.cards)}:a;
+}
+async function loadCard(reg,id,fresh){
+  if(reg==='m'){const o=S.cards['m:'+id];return o?mCard(id,o):null}
+  if(reg==='s'){const p=P?.l.find(p=>'cm'+p[0]===id),o=S.cards['s:'+id];return p?cnFull(cnCard(p)):o?cnFull({id,localId:'',name:o.name,det:'',set:{id:o.setId,name:o.setName}}):null}
+  if(reg!=='w')return get(LC[reg]+'/cards/'+q(id),fresh);
+  const c=await get('it/cards/'+q(id),fresh);
+  // l'API può rispondere con una carta dal nome uguale all'id: controllo
+  if(c?.id?.toLowerCase()===id.toLowerCase()){if(!c.image){const n=await get('en/cards/'+q(id)).catch(()=>null);if(n?.image)return{...c,image:n.image}}return c}
+  return get('en/cards/'+q(id),fresh);
+}
+/* Versioni: una voce per ogni stampa, con il prezzo Cardmarket giusto */
+const typ=v=>{const t=norm(v.type);return t==='olografica'?'holo':t==='normale'?'normal':t};
+const good=n=>typeof n==='number'&&n>0?n:null;
+function price(v,all,card){
+  const linked=all.some(x=>x.thirdParty?.cardmarket);
+  const id=v.thirdParty?.cardmarket??(!linked&&!v.stamp?.length?card.thirdParty?.cardmarket:null)??null;
+  const g=id&&fresh()?gPrice(id):null;
+  const cm=g||(v.pricing?.cardmarket??(!linked&&!v.stamp?.length?card.pricing?.cardmarket:null));
+  if(!cm)return{t:null,id};
+  // su Cardmarket normale e reverse sono lo stesso prodotto: la versione foil usa i campi "-holo"
+  const twin=ts=>all.some(x=>x!==v&&ts.includes(typ(x))&&(x.thirdParty?.cardmarket??null)===(v.thirdParty?.cardmarket??null));
+  const foil=typ(v)==='reverse'?twin(['normal','holo','base']):typ(v)==='holo'?twin(['normal']):false;
+  const f=k=>foil?good(cm[k+'-holo']):good(cm[k])??(typ(v)!=='normal'?good(cm[k+'-holo']):null);
+  const a30=f('avg30'),a7=f('avg7'),a1=f('avg1');
+  const tr=f('trend');
+  return{t:tr??a30??a7??f('avg')??null,est:tr==null,a30,a7,a1,low:f('low'),id,g:!!g};
+}
+function versions(card){
+  let all=card.variants_detailed||[];
+  if(!all.length){const b=card.variants||{};all=['normal','holo','reverse'].filter(k=>b[k]).map(type=>({type}));if(!all.length)all=[{type:'normal'}]}
+  const seen={},out=[];
+  for(const v of all){
+    const ex=[v.foil,v.subtype,...(v.stamp||[]),norm(v.size)==='standard'?'':v.size].filter(Boolean).map(s=>String(s).replace(/-/g,' '));
+    let k=v.variantId&&v.variantId!=='generated'?v.variantId:'g:'+typ(v)+(v.stamp?.length?':'+v.stamp.join('+'):'');
+    if(seen[k])continue;seen[k]=1;
+    out.push({k,l:(VT[norm(v.type)]||v.type)+(ex.length?' · '+ex.join(', '):''),...price(v,all,card)});
+  }
+  return out;
+}
+
+/* ---------- Valori ---------- */
+const ck=(r,id)=>r+':'+id;
+const cardOf=x=>S.cards[ck(x.reg,x.card)]||{name:x.card,prices:{},localId:'',setName:''};
+const trendOf=x=>cardOf(x).prices?.[x.vk]?.t??null;
+const condPrice=(key,t,c)=>{const m=S.man[key+'|'+c];return m?m[0]:t==null?null:t*S.pct[c]/100};
+const unit=x=>x.manual!=null?x.manual:x.grade?null:condPrice(ck(x.reg,x.card)+'|'+x.vk,trendOf(x),x.cond);
+function totals(L=S.items){let val=0,cost=0,gain=0,base=0,n=0,nop=0,nov=0;
+  for(const x of L){const u=unit(x);n+=x.q;if(u==null)nov+=x.q;else val+=u*x.q;if(x.paid==null)nop+=x.q;else{cost+=x.paid*x.q;if(u!=null){gain+=(u-x.paid)*x.q;base+=x.paid*x.q}}}
+  return{val,cost,gain,base,n,nop,nov}}
+function point(arr,d,...v){const i=arr.findIndex(p=>p[0]===d);i>=0?arr[i]=[d,...v]:arr.push([d,...v]);
+  if(arr.length>400){const cut=arr.length-120;const old=arr.slice(0,cut).filter((_,j)=>j%7===0);arr.splice(0,cut,...old)}}
+function remember(reg,card,alt){
+  const k=ck(reg,card.id),old=S.cards[k],prices={};
+  for(const v of versions(card)){prices[v.k]={t:v.t,a30:v.a30,a7:v.a7,a1:v.a1,low:v.low,id:v.id,l:v.l};
+    if(v.t!=null&&(used(reg,card.id,v.k))){point(S.hist[k+'|'+v.k]??=[],day(),v.t)}}
+  S.cards[k]={name:card.name,alt:alt||old?.alt||'',localId:card.localId,setId:setOf(card),setName:(card.set?.name||'')+('jt'.includes(reg)?` (${setOf(card)})`:''),image:card.image||'',rarity:card.rarity||'',off:card.set?.cardCount?.official||0,...(old?.pid?{pid:old.pid}:{}),...(old?.mt?{mt:old.mt}:{}),prices};
+}
+const used=(r,id,k)=>S.items.some(x=>x.reg===r&&x.card===id&&x.vk===k)||S.wish.some(x=>x.reg===r&&x.card===id&&x.vk===k);
+const stamp=()=>{if(S.items.length||S.tot.length){const t=totals();point(S.tot,day(),+t.val.toFixed(2),+t.cost.toFixed(2))}};
+let upd=null;
+async function refresh(){
+  if(upd)return;const ids=[...new Set([...S.items,...S.wish].map(x=>ck(x.reg,x.card)))];if(!ids.length)return;
+  upd={n:0,tot:ids.length,bad:0};head();
+  await Promise.all(ids.map(async k=>{const[r,...a]=k.split(':');try{const c=await loadCard(r,a.join(':'),true);if(c)remember(r,c);else upd.bad++}catch{upd.bad++}upd.n++;head()}));
+  const bad=upd.bad;upd=null;if(bad<ids.length){S.last=day();stamp()}
+  await save();if(!$('#dlg').open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))draw();else head();
+  toast(bad?`Prezzi aggiornati, tranne ${bad} carte non raggiungibili.`:'Prezzi aggiornati.');
+}
+const head=()=>{const b=$('#upd');if(b){b.disabled=!!upd;b.textContent=upd?`Aggiorno ${upd.n} di ${upd.tot}`:'Aggiorna prezzi'}};
+
+/* ---------- Grafico ---------- */
+function chart(series,label){
+  const all=series.flatMap(s=>s.p),W=700,H=170;if(all.length<2)return'';
+  const T=all.map(p=>+new Date(p[0]+'T12:00')),t0=Math.min(...T),t1=Math.max(...T),mx=Math.max(...all.map(p=>p[1]))*1.08||1,mn=Math.min(...all.map(p=>p[1]))*.92;
+  if(t0===t1)return'';
+  const X=d=>8+(+new Date(d+'T12:00')-t0)/(t1-t0)*(W-16),Y=v=>H-24-(v-mn)/((mx-mn)||1)*(H-44);
+  const last=series[0].p.at(-1),first=series[0].p[0];
+  return`<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${e(label)}">${series.map(s=>`<polyline fill="none" stroke="${s.c}" stroke-width="3" vector-effect="non-scaling-stroke" ${s.d?'stroke-dasharray="6 5"':''} points="${s.p.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`).join('')}</svg><div class="row sp s dim"><span>${dit(first[0])}: ${eur(first[1])}</span><span>${dit(last[0])}: ${eur(last[1])}</span></div>`;
+}
+
+/* ---------- Ricerca ---------- */
+let F={txt:'',reg:'w',set:'',rar:'',cat:''},R=[],shown=24,busy='',alts={};
+function parse(txt,sets){
+  const o={name:[],num:null,off:null,set:null};
+  for(const t of txt.trim().split(/\s+/).filter(Boolean)){
+    let m;const s=sets.find(s=>s.id.toLowerCase()===t.toLowerCase());
+    if(s){o.set=s.id;continue}
+    if(m=t.match(/^#?([a-z]{0,5}\d{1,3})\/([a-z]{0,3}\d{1,3})$/i)){o.num=m[1];o.off=parseInt(m[2].replace(/\D/g,''),10);continue}
+    if(m=t.match(/^#?(\d{1,3}|(?:TG|GG|SV|RC|SH|SWSH|SM|XY|BW)\d{1,3})$/i)){o.num=m[1];continue}
+    if(m=t.match(/^(.+)-(\w{1,7})$/)){const s2=sets.find(s=>s.id.toLowerCase()===m[1].toLowerCase());if(s2){o.set=s2.id;o.num=m[2];continue}}
+    const w=norm(t);if(w)o.name.push(...w.split(' '));
+  }return o}
+const sameNum=(a,b)=>/^\d+$/.test(a)&&/^\d+$/.test(b)?+a===+b:String(a).toLowerCase()===String(b).toLowerCase();
+let run=0;
+async function search(){
+  const me=++run;busy='Cerco…';R=[];shown=24;results();
+  try{
+    if(F.reg==='s'&&!P){busy='cn';return results()}
+    const sets=await loadSets(F.reg),p=parse(F.txt,sets),sid=F.set||p.set;let out,alt='';
+    const byName=c=>p.name.every(w=>norm(c.name).includes(w));
+    if(!sid&&!p.name.length&&!p.num&&!F.rar){busy='Scrivi un nome, un numero di carta o scegli un\u2019espansione.';return results()}
+    if(F.reg==='s'){out=P.l.filter(x=>sid==='?'?!cnName(x[2]):sid?'x'+x[2]===sid:cnName(x[2])).map(cnCard).filter(byName);if(p.num)return busy='Nel catalogo cinese semplificato i numeri non ci sono: cerca per nome inglese o scegli un\u2019espansione.',results()}
+    else if(sid){const s=await loadSet(F.reg,sid);out=s?.cards||[];
+      if(p.name.length){let m=out.filter(byName);if(!m.length&&'jt'.includes(F.reg)){const d=await viaDex(p.name);alt=d.alt;const ok=new Set(d.cards.map(c=>c.id));m=out.filter(c=>ok.has(c.id))}out=m}}
+    else if(p.name.length){
+      const w=[...p.name].sort((a,b)=>b.length-a.length)[0];
+      out=(await list(F.reg,'name='+q('like:'+w))).filter(byName);
+      if(!out.length&&'jt'.includes(F.reg)){const d=await viaDex(p.name);out=d.cards;alt=d.alt}
+    }else if(p.num)out=await list(F.reg,'localId='+q('like:'+String(p.num).replace(/^0+(?=\d)/,'')));
+    else out=await list(F.reg,'rarity='+q('eq:'+F.rar));
+    if(p.num)out=out.filter(c=>sameNum(c.localId,p.num));
+    const by=new Map(sets.map(s=>[s.id,s]));
+    if(p.off)out=out.filter(c=>by.get(setOf(c))?.off===p.off);
+    const L=LC[F.reg];
+    if(L)for(const[k,v]of[['rarity',F.rar],['category',F.cat]])if(v){const ok=new Set((await get(`${L}/cards?${k}=${q('eq:'+v)}`)||[]).map(c=>c.id));out=out.filter(c=>ok.has(c.id))}
+    const ix=new Map(sets.map((s,i)=>[s.id,i]));
+    if(F.reg!=='s')out=out.filter(c=>ix.has(setOf(c)));
+    if(!sid)out.sort((a,b)=>ix.get(setOf(b))-ix.get(setOf(a))||String(a.localId).localeCompare(String(b.localId),'it',{numeric:true}));
+    if(me!==run)return;if(alt)out.forEach(c=>alts[c.id]=alt);
+    R=out;busy=out.length?'':'Nessuna carta trovata. Prova solo il nome, solo il numero, oppure cambia catalogo.';
+  }catch{if(me!==run)return;busy='Non riesco a raggiungere il catalogo delle carte. Controlla la connessione e riprova. Se stai guardando l\u2019anteprima in chat, apri il file nel browser.'}
+  results();
+}
+// Carte giapponesi cercate in italiano o inglese: passo dal numero di Pokédex
+async function viaDex(words){
+  const w=[...words].sort((a,b)=>b.length-a.length)[0];
+  const c=(await list('w','name='+q('like:'+w))).filter(c=>!digital.has(setOf(c))&&words.every(x=>norm(c.name).includes(x))).sort((a,b)=>a.name.length-b.name.length);
+  for(const x of c.slice(0,4)){const d=await loadCard('w',x.id);if(d?.dexId?.length===1){const n=d.dexId[0],ja=await get('ja/cards?dexId=eq:'+n)||[];if(F.reg==='j')return{alt:d.name,cards:ja};
+    // stessi codici del catalogo giapponese: copre le carte cinesi senza numero di Pokédex
+    const ok=new Set([...ja,...await get('zh-tw/cards?dexId=eq:'+n)||[]].map(c=>c.id));return{alt:d.name,cards:(await get('zh-tw/cards')||[]).filter(c=>ok.has(c.id))}}}
+  return{cards:[],alt:''};
+}
+const own=(reg,id)=>S.items.filter(x=>x.reg===reg&&x.card===id).reduce((a,x)=>a+x.q,0);
+const picH=(c,n,big)=>`<span class="pic"><b>${e(c.name)}<br>${e(c.localId)}</b>${pic(c.image,big)?`<img loading="lazy" src="${e(pic(c.image,big))}" alt="">`:''}${n?`<i>${n}</i>`:''}</span>`;
+const tile=(reg,c,sub,x='')=>`<button class="card ${x}" data-a="open" data-reg="${reg}" data-id="${e(c.id)}">${picH(c,own(reg,c.id))}<strong>${e(alts[c.id]?`${alts[c.id]} (${c.name})`:c.name)}</strong><span class="s dim">${sub}</span><span class="vs" data-v="${e(c.id)}" data-reg="${reg}"></span></button>`;
+let io;
+function lazy(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(async x=>{if(!x.isIntersecting)return;io.unobserve(x.target);const t=x.target;
+  try{const c=await loadCard(t.dataset.reg,t.dataset.v);if(c)t.innerHTML=versions(c).map(v=>`<span><span class="dim">${e(v.l)}</span><span class="num">${eur(v.t)}</span></span>`).join('')}catch{t.textContent='Prezzo non raggiungibile'}}),{rootMargin:'200px'});
+  document.querySelectorAll('[data-v]').forEach(n=>io.observe(n))}
+const cnHelp=()=>`<div class="empty" style="max-width:62ch"><h2>Carica il catalogo cinese</h2><p style="margin:8px 0 14px">Per il cinese semplificato uso i due file pubblici di Cardmarket: elenco carte e listino. Contengono nomi inglesi e prezzi, non numeri né immagini.</p>${fileH()}</div>`;
+const fileH=()=>webOk?`<p>Aggiornamento automatico attivo: il listino arriva ogni notte, senza scaricare nulla a mano.</p><p class="s dim" style="margin-top:8px">Listino: ${G?'del '+dit(G.d):'non ancora disponibile'}. Elenco carte cinesi: ${P?'del '+dit(P.d):'non ancora disponibile'}.</p>`:`<div class="row"><button class="p" data-a="dlcm">Scarica automaticamente</button><button data-a="pick">Carica i file scaricati</button></div><p class="s dim" style="margin-top:12px">Se il download automatico è bloccato, apri <a href="${F_PRICE}" target="_blank" rel="noopener">listino prezzi</a> e <a href="${F_PROD}" target="_blank" rel="noopener">elenco carte</a>, salvali e caricali qui insieme. Sono file da diversi MB.</p><p class="s dim">Listino: ${G?'del '+dit(G.d):'non caricato'}. Elenco carte: ${P?'del '+dit(P.d):'non caricato'}.</p>`;
+function manH(){return`<details style="margin-top:26px"><summary style="cursor:pointer;min-height:44px;padding:10px 0;font-weight:600">Non trovi la carta? Aggiungila a mano</summary><form id="mf"><div class="form"><label>Nome<input id="n-name" required maxlength="80"></label><label>Set<input id="n-set" required maxlength="80"></label><label>Numero<input id="n-num" maxlength="10"></label><label>Carte nel set<input id="n-off" type="number" min="0" max="2000"></label><label>Prezzo attuale (€)<input id="n-price" inputmode="decimal"></label><label>ID prodotto Cardmarket<input id="n-pid" placeholder="Facoltativo"></label></div><p style="margin-top:14px"><button class="p">Crea carta</button></p></form></details>`}
+function results(){const n=$('#res');if(!n)return;const by=new Map((SETS[F.reg]||[]).map(s=>[s.id,s]));
+  n.innerHTML=busy==='cn'?cnHelp():busy?`<p class="empty dim">${e(busy)}</p>`:R.length?`<p class="dim" style="margin-bottom:14px">${R.length} ${R.length===1?'carta':'carte'}, dalla più recente. Tocca una carta per condizioni, andamento e acquisto.</p><div class="grid">${R.slice(0,shown).map(c=>{const s=by.get(setOf(c));return tile(F.reg,c,`${e(s?.name||setOf(c))}${'jt'.includes(F.reg)?` (${e(setOf(c))})`:''}${c.localId?' · '+e(c.localId):''}${s?.off&&c.localId?'/'+s.off:''}${c.det?`<br>${e(c.det)}`:''}`)}).join('')}</div>${R.length>shown?`<p style="margin-top:22px"><button data-a="more">Mostra altre ${Math.min(24,R.length-shown)}</button></p>`:''}`:`<div class="empty"><h2>Cerca la tua prima carta</h2><p class="dim" style="margin-top:8px">Puoi scrivere un nome (charizard), un numero (199/165), nome e numero insieme (pikachu 025) o il codice del set (M6). Per ogni carta vedi tutte le versioni con il loro prezzo.</p></div>`;if(busy!=='Cerco…')n.insertAdjacentHTML('beforeend',manH());lazy()}
+async function vSearch(){
+  $('#app').innerHTML=`<div class="band"><div class="w"><h1>Cerca una carta</h1><form id="sf" style="margin-top:14px"><div class="row" style="flex-wrap:nowrap"><input id="q" type="search" aria-label="Nome o codice della carta" placeholder="Nome, numero o codice" value="${e(F.txt)}"><button class="p" style="flex:none">Cerca</button></div><div class="filters"><label class="dim">Catalogo<select id="f-reg">${opt(REGS,F.reg)}</select></label><label class="dim">Espansione<select id="f-set"><option value="">Tutte</option></select></label><label class="dim">Rarità<select id="f-rar"><option value="">Tutte</option></select></label><label class="dim">Tipo di carta<select id="f-cat">${opt([['','Tutti'],['Pokemon','Pokémon'],['Trainer','Allenatore'],['Energy','Energia']],F.cat)}</select></label></div></form></div></div><section class="w" id="res"></section>`;
+  results();fillF();if(F.reg==='s'&&!P)search();
+}
+async function fillF(){const reg=F.reg;try{const[s,r]=await Promise.all([loadSets(reg),LC[reg]?get(LC[reg]+'/rarities'):[]]);if(reg!==F.reg||!$('#f-set'))return;
+  $('#f-set').innerHTML='<option value="">Tutte</option>'+opt([...s].reverse().map(x=>[x.id,reg==='s'?x.name:`${x.name} (${x.id})`]),F.set)+(reg==='s'&&P?opt([['?','Espansioni recenti da identificare']],F.set):'');
+  $('#f-rar').innerHTML='<option value="">Tutte</option>'+opt((r||[]).filter(x=>x&&!/diamond|star$|stars$|crown|shiny$/i.test(x)||/rare/i.test(x)).map(x=>[x,RAR[x]||x]),F.rar)}catch{}}
+
+/* ---------- Scheda carta ---------- */
+let D=null;
+async function open(reg,id,vk){
+  D={reg,id,vk};const d=$('#dlg');d.innerHTML=`<div class="dh"><strong>Carico la carta…</strong><button data-a="close">Chiudi</button></div>`;if(!d.open)d.showModal();d.scrollTop=0;
+  try{const c=await loadCard(reg,id);if(D?.id!==id)return;if(!c)throw 0;D.c=c;D.vs=versions(c);D.vk=D.vs.some(v=>v.k===vk)?vk:D.vs[0].k;
+    if(S.cards[ck(reg,id)]){remember(reg,c);save()}
+    if('jt'.includes(reg)&&c.dexId?.length===1&&!alts[id])get('it/cards?dexId=eq:'+c.dexId[0]).then(l=>{const n=(l||[]).map(x=>x.name).sort((a,b)=>a.length-b.length)[0];if(n&&D?.id===id){alts[id]=n;const t=$('#dt');if(t)t.textContent=`${n} (${c.name})`}}).catch(()=>{});
+    detail();others(c);
+  }catch{if(D?.id===id)d.innerHTML=`<div class="dh"><strong>Carta non raggiungibile</strong><button data-a="close">Chiudi</button></div><p class="db">Controlla la connessione e riprova.</p>`}
+}
+async function others(c){try{
+  if(D.reg==='m')return;let l;if(D.reg==='s')l=P?P.l.filter(x=>cnName(x[2])).map(cnCard).filter(x=>norm(x.name)===norm(c.name)):[];else if('jt'.includes(D.reg)&&c.dexId?.length===1)l=await get(LC[D.reg]+'/cards?dexId=eq:'+c.dexId[0]);else{const w=norm(c.name).split(' ').sort((a,b)=>b.length-a.length)[0];l=(await list(D.reg,'name='+q('like:'+w))).filter(x=>norm(x.name)===norm(c.name))}
+  const s=await loadSets(D.reg),by=new Map(s.map((x,i)=>[x.id,{...x,i}]));l=(l||[]).filter(x=>x.id!==c.id&&by.has(setOf(x))).sort((a,b)=>by.get(setOf(b)).i-by.get(setOf(a)).i);
+  if(D?.c!==c||!$('#oth'))return;$('#oth').innerHTML=l.length?`<h3>Altre stampe (${l.length})</h3><div class="grid" style="margin-top:12px">${l.slice(0,12).map(x=>tile(D.reg,x,e(by.get(setOf(x)).name)+(x.localId?' · '+e(x.localId):''))).join('')}</div>`:'';lazy()}catch{}}
+const cmUrl=(id,cond,lang)=>`https://www.cardmarket.com/it/Pokemon/Products?idProduct=${+id}`+(cond?`&minCondition=${CONDS.findIndex(c=>c[0]===cond)+1}`:'')+(lang?`&language=${LANGS.find(l=>l[0]===lang)?.[2]}`:'');
+function condH(){const v=D.vs.find(v=>v.k===D.vk),key=ck(D.reg,D.id)+'|'+v.k;
+  return CONDS.map(([c,l])=>{const m=S.man[key+'|'+c];return`<div class="${m?'man':''}"><span class="s">${c} · ${l}</span><b class="num">${eur(condPrice(key,v.t,c))}</b><span class="s dim">${m?'inserito il '+dit(m[1]):v.t==null?'nessun dato':`stima ${S.pct[c]}%`}</span>${D.edit?`<input inputmode="decimal" id="m-${c}" aria-label="Prezzo ${l}" placeholder="Prezzo" value="${e(inp(m?.[0]))}">`:''}</div>`}).join('')}
+function detail(){
+  const{c,vs,reg,id}=D,v=vs.find(x=>x.k===D.vk),key=ck(reg,id)+'|'+v.k,h=S.hist[key]||[],mine=S.items.filter(x=>x.reg===reg&&x.card===id);
+  const nm=alts[id]?`${alts[id]} (${c.name})`:c.name,pts=[['30 giorni',v.a30],['7 giorni',v.a7],['1 giorno',v.a1],['Tendenza',v.est?null:v.t]],mx=Math.max(...pts.map(p=>p[1]||0));
+  const ch=v.a30&&v.a7?(v.a7-v.a30)/v.a30*100:null,prev=D.f||{};
+  $('#dlg').innerHTML=`<div class="dh"><strong id="dt">${e(nm)}</strong><button data-a="close">Chiudi</button></div><div class="db">
+  <div class="top"><div>${picH(c,0,1)}</div><div><h2>${e(c.set?.name)}${'jt'.includes(reg)?` (${e(setOf(c))})`:''}</h2>${c.localId?`<p style="margin-top:6px">Numero ${e(c.localId)}${c.set?.cardCount?.official?'/'+c.set.cardCount.official:''}</p>`:''}${c.det?`<p style="margin-top:6px">Attacchi: ${e(c.det)}</p>`:''}<p class="dim">${e([RAR[c.rarity]||c.rarity,c.illustrator&&'Illustratore: '+c.illustrator].filter(Boolean).join(' · '))}</p>${reg==='s'&&!CNX.some(x=>'x'+x[0]===c.set.id)?`<label style="margin-top:8px">Nome dell\u2019espansione<input id="exn" maxlength="60" value="${e(S.exn[c.set.id.slice(1)])}" placeholder="Aprila su Cardmarket e scrivi il nome"></label>`:''}<p style="margin-top:8px">${mine.length?`Ne hai ${mine.reduce((a,x)=>a+x.q,0)}`:'Non è nella tua collezione'}</p></div></div>
+  <div><h3>Versioni</h3><div class="ver">${vs.map(x=>`<button data-a="ver" data-k="${e(x.k)}" aria-pressed="${x.k===v.k}"><span>${e(x.l)}</span><b class="num">${eur(x.t)}</b><span class="s dim">${x.t==null?'Prezzo non disponibile':`Media 30 giorni ${eur(x.a30)}`}</span><span class="s dim">${x.low?'da '+eur(x.low):''}</span></button>`).join('')}</div></div>
+  <div><div class="row sp"><h3>Prezzo per condizione</h3><button data-a="${D.edit?'savecond':'editcond'}">${D.edit?'Salva prezzi':'Inserisci prezzi reali'}</button></div><div class="cond">${condH()}</div><p class="s dim" style="margin-top:10px">Le stime partono dalla tendenza, che non distingue le condizioni. I prezzi che inserisci tu hanno la precedenza.</p><p class="s" style="margin-top:6px"><strong>Fonte:</strong> ${v.g?`listino Cardmarket del ${dit(G.d)}`:reg==='m'?'prezzo inserito da te':reg==='s'?'carica il listino da "Altro"':'TCGdex, che può essere 1-2 giorni indietro rispetto a Cardmarket. Per i valori più recenti carica il listino da "Altro"'}.</p>${reg==='t'&&v.id?'<p class="s" style="margin-top:6px"><strong>Attenzione:</strong> il catalogo collega questa carta al prodotto giapponese di Cardmarket. Il prezzo può non valere per la copia cinese.</p>':''}${v.id?`<div class="row" style="margin-top:10px"><a href="${cmUrl(v.id)}" target="_blank" rel="noopener">Tutte le offerte su Cardmarket</a><a href="${cmUrl(v.id,'NM',RLANG[reg])}" target="_blank" rel="noopener">${{w:'Italiane',j:'Giapponesi',t:'Cinese tradizionale',s:'Cinese semplificato',m:'Cinese semplificato'}[reg]}, da Near Mint</a></div>`:''}</div>
+  <div><h3>Andamento</h3>${mx?`<div class="trend">${pts.map(([l,n])=>`<div><b class="num">${n?eur(n):'n.d.'}</b><i style="height:${n?Math.max(4,n/mx*80):2}px"></i><span class="dim">${l}</span></div>`).join('')}</div>${ch==null?'':`<p style="margin-top:10px">La media a 7 giorni è <strong class="${cls(ch)}">${pc(ch)}</strong> rispetto a quella a 30 giorni.</p>`}`:'<p class="dim">Nessun dato di vendita per questa versione.</p>'}${chart([{p:h,c:'var(--acc)'}],'Tendenza registrata nel tempo')||'<p class="s dim" style="margin-top:8px">Il grafico giornaliero parte dal secondo giorno in cui apri il sito, per le carte in collezione o nei desideri.</p>'}</div>
+  <form id="add"><h3>Aggiungi alla collezione</h3><div class="form">${fields({q:1,cond:'NM',lang:RLANG[reg],date:day(),...prev})}</div><div class="row" style="margin-top:14px"><button class="p">Aggiungi</button><button type="button" data-a="wish">${S.wish.some(x=>x.reg===reg&&x.card===id&&x.vk===v.k)?'Togli dai desideri':'Aggiungi ai desideri'}</button></div></form>
+  ${mine.length?`<div><h3>Le tue copie</h3>${mine.map(itemH).join('')}</div>`:''}<div id="oth"></div></div>`;
+}
+const fields=x=>`<label>Quantità<input id="a-q" type="number" min="1" max="9999" required value="${e(x.q)}"></label><label>Prezzo pagato per copia (€)<input id="a-paid" inputmode="decimal" placeholder="es. 12,50" value="${e(inp(x.paid))}"></label><label>Condizione<select id="a-cond">${opt(CONDS.map(([a,b])=>[a,a+' · '+b]),x.cond)}</select></label><label>Lingua<select id="a-lang">${opt(LANGS,x.lang)}</select></label><label>Data di acquisto<input id="a-date" type="date" value="${e(x.date)}"></label><label>Gradazione<input id="a-grade" maxlength="30" placeholder="es. PSA 10" value="${e(x.grade)}"></label><label>Valore manuale per copia (€)<input id="a-manual" inputmode="decimal" placeholder="Solo se vuoi fissarlo" value="${e(inp(x.manual))}"></label><label>Note<input id="a-note" maxlength="200" placeholder="es. binder mare, pagina 3" value="${e(x.note)}"></label>`;
+function readF(){const g=i=>$('#a-'+i).value.trim();for(const i of['paid','manual'])if(g(i)&&num(g(i))==null){toast('Controlla il prezzo: scrivi per esempio 12,50');$('#a-'+i).focus();return null}
+  return{q:Math.max(1,parseInt(g('q'),10)||1),paid:num(g('paid')),cond:g('cond'),lang:g('lang'),date:g('date'),grade:g('grade'),manual:num(g('manual')),note:g('note')}}
+
+/* ---------- Collezione ---------- */
+let C={txt:'',set:'',cond:'',sort:'val'};
+function itemH(x){const c=cardOf(x),u=unit(x),g=u!=null&&x.paid!=null?(u-x.paid)*x.q:null;
+  return`<div class="it"><span class="pic"><b></b>${pic(c.image)?`<img loading="lazy" src="${e(pic(c.image))}" alt="">`:''}</span><div><button class="t" data-a="open" data-reg="${e(x.reg)}" data-id="${e(x.card)}" data-k="${e(x.vk)}">${e(c.alt?`${c.alt} (${c.name})`:c.name)}</button><p class="s dim">${e([c.setName,c.localId,x.vl].filter(Boolean).join(' · '))}</p><p class="s">${x.q} × ${e(x.grade||x.cond)} · ${e(LANGS.find(l=>l[0]===x.lang)?.[1]||x.lang)}${x.paid!=null?' · pagata '+eur(x.paid):''}</p>${x.note?`<p class="s dim">${e(x.note)}</p>`:''}<div class="row" style="margin-top:6px"><button data-a="edit" data-id="${e(x.id)}">Modifica</button><button class="x" data-a="del" data-id="${e(x.id)}">Elimina</button></div></div><div class="num"><strong>${u==null?'n.d.':eur(u*x.q)}</strong>${g==null?'':`<p class="s ${cls(g)}">${sgn(g)}${x.paid>0?'<br>'+pc((u-x.paid)/x.paid*100):''}</p>`}</div></div>`}
+function filt(){const w=norm(C.txt).split(' ').filter(Boolean);
+  const L=S.items.filter(x=>{const c=cardOf(x);return(!C.set||ck(x.reg,c.setId)===C.set)&&(!C.cond||x.cond===C.cond)&&w.every(t=>norm([c.name,c.alt,c.localId,c.setName,x.note,x.grade,x.vl].join(' ')).includes(t))});
+  const v=x=>(unit(x)??-1)*x.q,g=x=>{const u=unit(x);return u!=null&&x.paid!=null?(u-x.paid)*x.q:-Infinity};
+  return L.sort({val:(a,b)=>v(b)-v(a),gain:(a,b)=>g(b)-g(a),loss:(a,b)=>{const f=x=>g(x)===-Infinity?Infinity:g(x);return f(a)-f(b)},name:(a,b)=>cardOf(a).name.localeCompare(cardOf(b).name,'it'),new:(a,b)=>b.added-a.added}[C.sort])}
+let cShown=60;
+function cList(){const L=filt();$('#cl').innerHTML=(L.length?L.slice(0,cShown).map(itemH).join(''):'<p class="empty dim">Nessuna carta con questi filtri.</p>')+(L.length>cShown?'<p style="margin-top:16px"><button data-a="cmore">Mostra altre</button></p>':'')}
+function vColl(){const t=totals(),sets=[...new Map(S.items.map(x=>{const c=cardOf(x);return[ck(x.reg,c.setId),c.setName||c.setId]}))].sort((a,b)=>a[1].localeCompare(b[1],'it'));
+  $('#app').innerHTML=`<div class="band"><div class="w"><div class="row sp"><p>Valore della collezione</p><button class="p" id="upd" data-a="refresh">Aggiorna prezzi</button></div><h1 class="num">${eur(t.val)}</h1><div class="fig"><div>Speso<b class="num">${eur(t.cost)}</b></div><div>Guadagno<b class="num ${cls(t.gain)}">${t.base||t.gain?sgn(t.gain):'n.d.'}</b>${t.base?`<span class="s">${pc(t.gain/t.base*100)}</span>`:''}</div><div>Carte<b class="num">${t.n}</b><span class="s">${new Set(S.items.map(x=>ck(x.reg,x.card))).size} diverse</span></div></div>${t.nop||t.nov?`<p class="s" style="margin-top:12px">${[t.nop&&`${t.nop} senza prezzo pagato, escluse dal guadagno`,t.nov&&`${t.nov} senza valore`].filter(Boolean).join(' · ')}</p>`:''}${S.last?`<p class="s">Prezzi aggiornati il ${dit(S.last)}</p>`:''}</div></div>
+  <section class="w">${S.items.length?`${chart([{p:S.tot,c:'var(--acc)'},{p:S.tot.map(p=>[p[0],p[2]]),c:'var(--dim)',d:1}],'Valore della collezione nel tempo')?`<h2>Valore nel tempo</h2>${chart([{p:S.tot,c:'var(--acc)'},{p:S.tot.map(p=>[p[0],p[2]]),c:'var(--dim)',d:1}],'Valore della collezione nel tempo')}<p class="s dim" style="margin-bottom:24px">Linea piena: valore. Tratteggiata: speso.</p>`:''}
+  <div class="filters" style="margin:0 0 10px"><label>Cerca<input id="c-txt" type="search" value="${e(C.txt)}"></label><label>Espansione<select id="c-set">${opt([['','Tutte'],...sets],C.set)}</select></label><label>Condizione<select id="c-cond">${opt([['','Tutte'],...CONDS],C.cond)}</select></label><label>Ordina per<select id="c-sort">${opt([['val','Valore'],['gain','Guadagno maggiore'],['loss','Perdita maggiore'],['name','Nome'],['new','Ultime aggiunte']],C.sort)}</select></label></div><div id="cl"></div>`:`<div class="empty"><h2>Nessuna carta, per ora</h2><p class="dim" style="margin:8px 0 16px">Cerca una carta, scegli la versione e inserisci quanto l\u2019hai pagata. Qui vedrai valore, spesa e guadagno.</p><button class="p" data-a="go" data-h="cerca">Cerca una carta</button></div>`}</section>`;
+  if(S.items.length)cList();head()}
+
+/* ---------- Set ---------- */
+let T={reg:'w',txt:'',id:'',show:'all',data:null,load:null};
+const inOff=(id,off)=>/^\d+$/.test(id)&&+id>=1&&+id<=off;
+function prog(reg,s){const o=new Set(S.items.filter(x=>x.reg===reg&&cardOf(x).setId===s.id).map(x=>cardOf(x).localId||x.card));const b=[...o].filter(i=>inOff(i,s.off)).length;return{all:o.size,base:b}}
+const pct=(a,b)=>b?Math.min(100,Math.floor(a/b*1000)/10):0;
+const barH=(l,a,b)=>`<div><div class="row sp"><span>${l}</span><strong class="num">${pct(a,b).toLocaleString('it-IT')}%</strong></div><div class="bar"><i style="width:${pct(a,b)}%"></i></div><p class="s dim">${a} di ${b}</p></div>`;
+function setsList(){const w=norm(T.txt),L=(SETS[T.reg]||[]).filter(s=>!w||norm(s.name+' '+s.id).includes(w)).map(s=>({...s,p:prog(T.reg,s)})),mine=L.filter(s=>s.p.all).sort((a,b)=>pct(b.p.all,b.tot)-pct(a.p.all,a.tot)),g=new Map();
+  [...L].reverse().forEach(s=>g.set(s.ser,[...(g.get(s.ser)||[]),s]));
+  const B=s=>`<button data-a="set" data-id="${e(s.id)}"><strong>${e(s.name)}</strong> <span class="s dim">${/^[sm]$/.test(T.reg)?'':e(s.id)}</span>${barH('Completamento',s.p.all,s.tot)}</button>`;
+  if(T.reg==='s'&&!P)return $('#sl').innerHTML=cnHelp();if(T.reg==='m'&&!L.length)return $('#sl').innerHTML='<p class="empty dim">Nessuna carta aggiunta a mano. Puoi crearne una in fondo alla pagina Cerca.</p>';
+  $('#sl').innerHTML=(mine.length?`<h2>I tuoi set</h2><div class="sets">${mine.map(B).join('')}</div>`:'')+[...g].map(([n,l])=>`<h2>${e(n)}</h2><div class="sets">${l.map(B).join('')}</div>`).join('')}
+async function vSets(){
+  if(T.id)return vSet();
+  $('#app').innerHTML=`<div class="band"><div class="w"><h1>Completamento set</h1><div class="filters"><label class="dim">Catalogo<select id="t-reg">${opt([...REGS,['m','Aggiunte a mano']],T.reg)}</select></label><label class="dim">Cerca un set<input id="t-txt" type="search" placeholder="Nome o codice" value="${e(T.txt)}"></label></div></div></div><section class="w" id="sl"><p class="dim">Carico i set…</p></section>`;
+  const r=T.reg;try{await loadSets(r);if($('#sl')&&r===T.reg)setsList()}catch{if($('#sl'))$('#sl').innerHTML='<p class="empty">Non riesco a caricare i set. Controlla la connessione. <button data-a="retry">Riprova</button></p>'}
+}
+async function vSet(){const{reg,id}=T;$('#app').innerHTML='<div class="band"><div class="w"><p>Carico il set…</p></div></div>';
+  try{const[s,sets,c]=await Promise.all([loadSet(reg,id),loadSets(reg),kget('set:'+reg+':'+id).catch(()=>null)]);if(T.id!==id||route()!=='set')return;if(!s)throw 0;T.s=s;T.i=sets.find(x=>x.id===id)||{id,name:s.name,off:s.cardCount.official,tot:s.cardCount.total};T.data=c||null;setView()}
+  catch{if(T.id===id)$('#app').innerHTML='<section class="w empty"><p>Non riesco a caricare questo set.</p><p class="row" style="margin-top:12px"><button data-a="retry">Riprova</button><button data-a="back">Tutti i set</button></p></section>'}}
+function setView(){const{reg,s,i}=T,p=prog(reg,i),have=new Set(S.items.filter(x=>x.reg===reg&&cardOf(x).setId===i.id).map(x=>x.card)),hv=new Set(S.items.filter(x=>x.reg===reg).map(x=>x.card+'|'+x.vk));
+  let master='',money='';if(T.data){let m=0,h=0,val=0,miss=0,np=0;for(const c of T.data.c){for(const v of c.v){m++;if(hv.has(c.id+'|'+v.k))h++}const b=c.v.filter(v=>v.t!=null).sort((a,b)=>a.t-b.t)[0];if(!b)np++;else{val+=b.t;if(!have.has(c.id))miss+=b.t}}
+    master=barH('Master set, tutte le versioni',h,m);money=`<div class="fig"><div>Una copia di ogni carta<b class="num">${eur(val)}</b></div><div>Per finire il set<b class="num">${eur(miss)}</b></div></div><p class="s" style="margin-top:8px">Conta la versione più economica di ogni carta, alla tendenza del ${dit(T.data.d)}${np?`. ${np} carte senza prezzo sono escluse`:''}.</p>`}
+  const cards=s.cards.filter(c=>T.show==='all'||have.has(c.id)===(T.show==='own')),pr=new Map((T.data?.c||[]).map(c=>[c.id,c.v]));
+  $('#app').innerHTML=`<div class="band"><div class="w"><button data-a="back" style="background:none;border-color:#17181c">Tutti i set</button><h1 style="margin-top:12px">${e(s.name)}</h1><p class="dim">${reg==='s'?'Cinese semplificato':reg==='m'?'Aggiunto a mano':e(i.id)}${typeof s.releaseDate==='string'?' · uscito il '+dit(s.releaseDate):''}</p>${money}</div></div><section class="w"><div class="filters">${i.off?barH('Set base',p.base,i.off):''}${barH(reg==='s'?'Carte elencate su Cardmarket':'Tutte le carte, segrete comprese',p.all,Math.max(i.tot,s.cards.length))}${master}</div><p style="margin:16px 0" ${reg==='m'?'hidden':''}><button data-a="setload" id="sld" ${T.load?'disabled':''}>${T.load?`Carico ${T.load.n} di ${s.cards.length}`:T.data?'Aggiorna prezzi del set':'Calcola master set e costo per finirlo'}</button></p><div class="chips">${[['all','Tutte'],['miss','Mancanti'],['own','Possedute']].map(([k,l])=>`<button data-a="show" data-k="${k}" aria-pressed="${T.show===k}">${l}</button>`).join('')}</div><div class="grid" style="margin-top:14px">${cards.map(c=>{const v=pr.get(c.id)?.filter(v=>v.t!=null).map(v=>v.t);return tile(reg,c,e(c.localId)+(c.det?e(c.det):'')+(v?.length?' · da '+eur(Math.min(...v)):''),have.has(c.id)?'':'miss').replace(/<span class="vs".*?<\/span>/,'')}).join('')||'<p class="dim">Nessuna carta qui.</p>'}</div></section>`}
+async function setLoad(){const{reg,id,s}=T,out=[];let bad=0;const L=T.load={n:0};setView();
+  await Promise.all(s.cards.map(async c=>{try{const d=await loadCard(reg,c.id);if(d)out.push({id:c.id,v:versions(d).map(v=>({k:v.k,t:v.t}))});else bad++}catch{bad++}L.n++;const b=$('#sld');if(b&&T.id===id)b.textContent=`Carico ${L.n} di ${s.cards.length}`}));
+  if(T.load===L)T.load=null;const data={d:day(),c:out};if(out.length&&!bad)await kset('set:'+reg+':'+id,data).catch(()=>{});
+  if(T.id===id&&route()==='set'){if(out.length&&!bad)T.data=data;setView()}if(bad)toast(`${bad} carte non raggiungibili: riprova per avere un conto completo.`)}
+
+/* ---------- Desideri ---------- */
+function vWish(){let sum=0;const L=S.wish.map(x=>{const t=trendOf(x);if(t)sum+=t;return[x,t]});
+  $('#app').innerHTML=`<div class="band"><div class="w"><p>Carte che vuoi comprare</p><h1>${L.length?eur(sum):'Desideri'}</h1>${L.length?`<p>${L.length} ${L.length===1?'carta':'carte'}, alla tendenza attuale</p>`:''}</div></div><section class="w">${L.map(([x,t])=>{const c=cardOf(x),hit=x.target!=null&&t!=null&&t<=x.target;return`<div class="it"><span class="pic"><b></b>${pic(c.image)?`<img loading="lazy" src="${e(pic(c.image))}" alt="">`:''}</span><div><button class="t" data-a="open" data-reg="${e(x.reg)}" data-id="${e(x.card)}" data-k="${e(x.vk)}">${e(c.alt?`${c.alt} (${c.name})`:c.name)}</button><p class="s dim">${e([c.setName,c.localId,x.vl].filter(Boolean).join(' · '))}</p><label style="max-width:170px;margin-top:6px">Prezzo obiettivo (€)<input inputmode="decimal" data-t="${e(x.id)}" value="${e(inp(x.target))}"></label><button class="x" style="margin-top:8px" data-a="unwish" data-id="${e(x.id)}">Togli</button></div><div class="num"><strong>${eur(t)}</strong>${hit?'<p class="s up">Sotto<br>l\u2019obiettivo</p>':''}</div></div>`}).join('')||'<div class="empty"><h2>Lista vuota</h2><p class="dim" style="margin:8px 0 16px">Apri una carta e tocca "Aggiungi ai desideri". Puoi fissare un prezzo obiettivo e vedere quando la tendenza scende sotto.</p><button class="p" data-a="go" data-h="cerca">Cerca una carta</button></div>'}</section>`}
+
+/* ---------- Altro ---------- */
+function vMore(){$('#app').innerHTML=`<div class="band"><div class="w"><h1>Backup e impostazioni</h1></div></div><div class="w"><section><h2>Backup</h2><p style="margin:8px 0 14px;max-width:65ch">La collezione è salvata solo in questo browser. Esporta un backup ogni tanto, e usalo per portare i dati su un altro dispositivo.</p><div class="row"><button class="p" data-a="exp">Esporta backup</button><button data-a="imp">Importa backup</button><button data-a="csv">Esporta CSV</button></div><input type="file" id="file" accept=".json,application/json" hidden></section>
+<section><h2>Listino Cardmarket</h2><p style="margin:8px 0 14px;max-width:65ch">Il listino ufficiale esce ogni notte. Se lo carichi, sostituisce i prezzi di TCGdex finché ha al massimo un giorno.</p>${fileH()}</section>
+<section><h2>Stima per condizione</h2><p style="margin:8px 0 14px;max-width:65ch">Percentuale della tendenza usata per ogni condizione. Sono valori di partenza indicativi: correggili con quello che vedi nelle offerte.</p><form id="pf"><div class="filters">${CONDS.map(([c,l])=>`<label>${c} · ${l} (%)<input id="p-${c}" type="number" min="0" max="500" required value="${S.pct[c]}"></label>`).join('')}</div><div class="row" style="margin-top:14px"><button class="p">Salva percentuali</button><button type="button" data-a="pdef">Ripristina</button></div></form></section>
+<section><h2>Da dove arrivano i prezzi</h2><p style="margin-top:8px;max-width:65ch">Catalogo e prezzi vengono da <a href="https://tcgdex.dev" target="_blank" rel="noopener">TCGdex</a>, che riporta ogni giorno i dati di Cardmarket con un possibile ritardo di 1-2 giorni. Sito personale, non collegato a Cardmarket o The Pokémon Company.</p></section></div>`}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function csv(){const n=v=>v==null?'':String(+v.toFixed(2)).replace('.',','),t=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+  return'\ufeff'+[['Nome','Set','Numero','Versione','Condizione','Lingua','Gradazione','Quantità','Pagato per copia','Valore per copia','Valore totale','Guadagno','Data acquisto','Note'].join(';'),...S.items.map(x=>{const c=cardOf(x),u=unit(x);return[t(c.alt?`${c.alt} (${c.name})`:c.name),t(c.setName),t(c.localId),t(x.vl),x.cond,t(x.lang),t(x.grade),x.q,n(x.paid),n(u),n(u==null?null:u*x.q),n(u!=null&&x.paid!=null?(u-x.paid)*x.q:null),t(dit(x.date)),t(x.note)].join(';')})].join('\r\n')}
+function check(o){if(!o||o.v!==1||!Array.isArray(o.items)||!Array.isArray(o.wish)||typeof o.cards!=='object'||!o.cards)throw 0;
+  const ok=x=>typeof x.card==='string'&&/^[wjtsm]$/.test(x.reg)&&typeof x.vk==='string',P=v=>typeof v==='number'&&v>=0?v:null;
+  const items=o.items.filter(ok).map(x=>({...x,id:String(x.id||uid()),q:Math.max(1,parseInt(x.q,10)||1),paid:P(x.paid),manual:P(x.manual),cond:PCT[x.cond]?x.cond:'NM',added:+x.added||0}));
+  const pct={...PCT};for(const c in pct)if(typeof o.pct?.[c]==='number')pct[c]=o.pct[c];
+  return{...blank(),items,wish:o.wish.filter(ok).map(x=>({...x,id:String(x.id||uid()),target:P(x.target)})),cards:o.cards,hist:o.hist||{},tot:Array.isArray(o.tot)?o.tot:[],man:o.man||{},pct,last:typeof o.last==='string'?o.last:'',exn:o.exn&&typeof o.exn==='object'?o.exn:{},auto:!!o.auto}}
+function ask(title,text,yes,fn){D=null;const d=$('#dlg');d.innerHTML=`<div class="dh"><strong>${e(title)}</strong><button data-a="close">Annulla</button></div><div class="db"><p>${e(text)}</p><p><button class="p" id="yes">${e(yes)}</button></p></div>`;if(!d.open)d.showModal();$('#yes').onclick=()=>{d.close();fn()}}
+
+async function afterFiles(done){SETS={...SETS};delete SETS.s;await save();toast('Caricato: '+done.join(' e '));busy='';if(done.includes('listino'))await refresh();if(!$('#dlg').open)draw()}
+// Versione pubblicata: il listino arriva dalla cartella data/, aggiornata ogni notte da GitHub
+const WEB=/^https?:$/.test(location.protocol);let webOk=false;
+async function fromSite(){if(!WEB)return false;const done=[];
+  try{const r=await fetch('data/info.json',{cache:'no-cache'});if(!r.ok)return false;const i=await r.json();webOk=true;
+    for(const[f,d,mine]of[['listino',i.listino,G?.d],['cinese',i.cinese,P?.d]])if(d&&(!mine||d>mine)){const x=await fetch('data/'+f+'.json?d='+encodeURIComponent(d));if(x.ok)done.push(await takeFile(await x.json()))}
+  }catch{}
+  if(done.length)await afterFiles(done);else if(webOk&&route()==='altro'&&!$('#dlg').open)draw();return done.includes('listino')}
+async function dlcm(btn,quiet){if(btn){btn.disabled=true;btn.textContent='Scarico…'}const done=[];
+  for(const u of quiet?[F_PRICE]:[F_PRICE,F_PROD])try{const r=await fetch(u,{signal:AbortSignal.timeout(180000)});if(r.ok)done.push(await takeFile(await r.json()))}catch{}
+  if(done.length){S.auto=true;await afterFiles(done)}
+  if(!quiet&&done.length<2){toast('Download automatico '+(done.length?'incompleto':'bloccato')+': apri i link, salva i file e caricali.');if(btn?.isConnected){btn.disabled=false;btn.textContent='Riprova'}}}
+
+/* ---------- Azioni ---------- */
+const route=()=>location.hash.slice(1)||'cerca';
+const TABS=[['collezione','Collezione',vColl],['cerca','Cerca',vSearch],['set','Set',vSets],['desideri','Desideri',vWish],['altro','Altro',vMore]];
+function draw(){const r=route(),t=TABS.find(x=>x[0]===r)||TABS[1];$('#nav').innerHTML=TABS.map(([k,l])=>`<a href="#${k}" class="${k===t[0]?'on':''}" ${k===t[0]?'aria-current="page"':''}>${l}</a>`).join('');t[2]()}
+const under=()=>{const r=route();if(r==='cerca')results();else if(r==='set'&&T.id&&T.s)setView();else draw()};
+const A={
+  dlcm:b=>dlcm(b),pick:()=>$('#cmf').click(),
+  open:b=>{const f=$('#dlg').open&&D?.reg===b.dataset.reg&&D?.id===b.dataset.id;if(!f)open(b.dataset.reg,b.dataset.id,b.dataset.k)},
+  close:()=>$('#dlg').close(),more:()=>{shown+=24;results()},cmore:()=>{cShown+=60;cList()},
+  go:b=>location.hash=b.dataset.h,retry:()=>draw(),back:()=>{T.id='';T.s=null;T.show='all';vSets();scrollTo(0,0)},
+  ver:b=>{D.f=readF()||{};D.vk=b.dataset.k;D.edit=false;const y=$('#dlg').scrollTop,o=$('#oth').innerHTML;detail();$('#oth').innerHTML=o;$('#dlg').scrollTop=y},
+  editcond:()=>{D.f=readF()||{};D.edit=true;const y=$('#dlg').scrollTop,o=$('#oth').innerHTML;detail();$('#oth').innerHTML=o;$('#dlg').scrollTop=y},
+  savecond:async()=>{const k=ck(D.reg,D.id)+'|'+D.vk;for(const[c]of CONDS){const r=$('#m-'+c).value;if(r.trim()&&num(r)==null)return toast('Controlla il prezzo '+c)}
+    for(const[c]of CONDS){const n=num($('#m-'+c).value),o=S.man[k+'|'+c];if(n==null)delete S.man[k+'|'+c];else if(!o||o[0]!==n)S.man[k+'|'+c]=[n,day()]}
+    D.f=readF()||{};D.edit=false;stamp();const ok=await save(),y=$('#dlg').scrollTop,o=$('#oth').innerHTML;detail();$('#oth').innerHTML=o;$('#dlg').scrollTop=y;if(ok)toast('Prezzi salvati')},
+  wish:async()=>{const i=S.wish.findIndex(x=>x.reg===D.reg&&x.card===D.id&&x.vk===D.vk);D.f=readF()||{};if(i>=0)S.wish.splice(i,1);else{S.wish.push({id:uid(),card:D.id,reg:D.reg,vk:D.vk,vl:D.vs.find(v=>v.k===D.vk).l,target:null});remember(D.reg,D.c,alts[D.id])}
+    const ok=await save(),y=$('#dlg').scrollTop,o=$('#oth').innerHTML;detail();$('#oth').innerHTML=o;$('#dlg').scrollTop=y;if(ok)toast(i>=0?'Tolta dai desideri':'Aggiunta ai desideri')},
+  unwish:async b=>{S.wish=S.wish.filter(x=>x.id!==b.dataset.id);await save();draw()},
+  edit:b=>{const x=S.items.find(x=>x.id===b.dataset.id);D=null;const c=cardOf(x),d=$('#dlg');d.innerHTML=`<div class="dh"><strong>Modifica ${e(c.alt||c.name)}</strong><button data-a="close">Annulla</button></div><form class="db" id="ed" data-id="${e(x.id)}"><label>Versione<select id="e-v">${opt(Object.entries(c.prices||{}).map(([k,v])=>[k,v.l]),x.vk)}</select></label><div class="form">${fields(x)}</div><p><button class="p">Salva modifiche</button></p></form>`;if(!d.open)d.showModal();d.scrollTop=0},
+  del:b=>{const x=S.items.find(x=>x.id===b.dataset.id);ask('Elimina dalla collezione',`${cardOf(x).name}, ${x.vl}, ${x.q} ${x.q===1?'copia':'copie'}.`,'Elimina',async()=>{S.items=S.items.filter(y=>y!==x);stamp();await save();toast('Eliminata')})},
+  set:b=>{T.id=b.dataset.id;T.show='all';T.load=null;vSets();scrollTo(0,0)},show:b=>{T.show=b.dataset.k;setView()},setload:()=>setLoad(),refresh:()=>refresh(),
+  exp:()=>dl('le-mie-carte-'+day()+'.json',JSON.stringify(S),'application/json'),csv:()=>dl('le-mie-carte-'+day()+'.csv',csv(),'text/csv'),imp:()=>$('#file').click(),
+  pdef:async()=>{S.pct={...PCT};stamp();await save();vMore();toast('Percentuali ripristinate')}
+};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b)A[b.dataset.a]?.(b)});
+document.addEventListener('error',ev=>{if(ev.target.tagName==='IMG')ev.target.remove()},true);
+document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target.id;
+  if(f==='sf'){F.txt=$('#q').value;search()}
+  if(f==='mf'){const g=i=>$('#n-'+i).value.trim(),pr=num(g('price'));if(g('price')&&pr==null)return toast('Controlla il prezzo: scrivi per esempio 12,50');
+    const pid=+(g('pid').match(/idProduct=(\d+)/)?.[1]||g('pid').match(/^\d+$/)?.[0]||0);if(g('pid')&&!pid)return toast('L\u2019ID prodotto è solo un numero');
+    const id='m'+uid();S.cards['m:'+id]={name:g('name'),alt:'',localId:g('num'),setId:norm(g('set')),setName:g('set'),image:'',rarity:'',off:+g('off')||0,...(pid?{pid}:{}),...(pr?{mt:pr}:{}),prices:{}};await save();open('m',id)}
+  if(f==='add'){const x=readF();if(!x)return;const b=ev.target.querySelector('.p');b.disabled=true;S.items.push({id:uid(),card:D.id,reg:D.reg,vk:D.vk,vl:D.vs.find(v=>v.k===D.vk).l,added:Date.now(),...x});remember(D.reg,D.c,alts[D.id]);S.last||=day();stamp();const ok=await save();D.f=null;const o=$('#oth').innerHTML,y=$('#dlg').scrollTop;detail();$('#oth').innerHTML=o;$('#dlg').scrollTop=y;if(ok)toast('Aggiunta alla collezione')}
+  if(f==='ed'){const x=S.items.find(x=>x.id===ev.target.dataset.id),n=readF();if(!n)return;const k=$('#e-v').value;Object.assign(x,n);if(k){x.vk=k;x.vl=cardOf(x).prices[k].l}stamp();const ok=await save();$('#dlg').close();if(ok)toast('Modifiche salvate')}
+  if(f==='pf'){for(const[c]of CONDS)S.pct[c]=Math.max(0,+$('#p-'+c).value||0);stamp();if(await save())toast('Percentuali salvate')}
+});
+document.addEventListener('change',async ev=>{const t=ev.target,i=t.id;
+  if(i==='f-reg'){F={...F,reg:t.value,set:'',rar:''};F.txt=$('#q').value;$('#f-set').innerHTML=$('#f-rar').innerHTML='<option value="">Tutte</option>';fillF();if(F.txt)search();else if(F.reg==='s'&&!P)search();else{R=[];busy='';results()}}
+  if(i==='f-set'||i==='f-rar'||i==='f-cat'){F[i.slice(2)]=t.value;F.txt=$('#q').value;search()}
+  if(i==='t-reg'){T.reg=t.value;vSets()}
+  if(/^c-(set|cond|sort)$/.test(i)){C[i.slice(2)]=t.value;cShown=60;cList()}
+  if(t.dataset.t){const w=S.wish.find(x=>x.id===t.dataset.t),n=num(t.value);if(t.value.trim()&&n==null)return toast('Scrivi per esempio 12,50');w.target=n;if(await save())toast('Obiettivo salvato')}
+  if(i==='exn'){const x=D.c.set.id.slice(1),v=t.value.trim();if(v)S.exn[x]=v;else delete S.exn[x];delete SETS.s;D.c.set.name=v||'Espansione '+x;for(const[k,o]of Object.entries(S.cards))if(k.startsWith('s:')&&o.setId==='x'+x)o.setName=D.c.set.name;if(await save())toast('Nome salvato: ora il set è nel catalogo cinese')}
+  if(i==='cmf'&&t.files.length){const done=[];let bad=0;toast('Leggo i file…');for(const f of t.files)try{done.push(await takeFile(JSON.parse(await f.text())))}catch{bad++}t.value='';if(done.length)await afterFiles(done);if(bad)toast(bad+(bad===1?' file non riconosciuto':' file non riconosciuti')+': servono listino prezzi ed elenco carte di Cardmarket.')}
+  if(i==='file'&&t.files[0]){try{const o=check(JSON.parse(await t.files[0].text()));ask('Importa backup',`Il file contiene ${o.items.length} righe di collezione e ${o.wish.length} desideri. Sostituirà i dati presenti ora in questo browser.`,'Sostituisci',async()=>{S=o;if(await save())toast('Backup importato');draw()})}catch{toast('Questo file non è un backup valido.')}t.value=''}
+});
+document.addEventListener('input',ev=>{const i=ev.target.id;if(i==='c-txt'){C.txt=ev.target.value;cList()}if(i==='t-txt'){T.txt=ev.target.value;if(SETS[T.reg])setsList()}});
+$('#dlg').addEventListener('close',()=>{D=null;under()});
+$('#dlg').addEventListener('click',ev=>{if(ev.target===$('#dlg')&&!$('#dlg').querySelector('form'))$('#dlg').close()});
+addEventListener('hashchange',()=>{if($('#dlg').open)$('#dlg').close();draw();scrollTo(0,0)});
+(async()=>{try{const s=await kget('state');if(s)S=check(s);navigator.storage?.persist?.().catch(()=>{})}catch{toast('Questo browser non permette di salvare i dati qui.')}
+  try{G=await kget('guide')||null;P=await kget('prod')||null}catch{}
+  if(!location.hash)history.replaceState(null,'','#'+(S.items.length?'collezione':'cerca'));
+  draw();const w=await fromSite();if(!w&&!webOk&&S.auto&&(!G||age(G.d)>0))await dlcm(null,true);if(S.last!==day())refresh()})();
+}
+</script>
+</body>
+</html>
