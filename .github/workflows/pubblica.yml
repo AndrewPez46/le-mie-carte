@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Orari UTC. Cardmarket pubblica verso le 02:50 italiane; il secondo giro fa da riserva.
+    # Orari UTC: il secondo giro fa da riserva
     - cron: '37 3 * * *'
     - cron: '23 9 * * *'
 
@@ -19,12 +19,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  pubblica:
+  prepara:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment:
-      name: github-pages
-      url: ${{ steps.pubblica.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - id: pagine
@@ -37,13 +34,9 @@ jobs:
         run: node script/scarica.mjs _site/data
         env:
           SITO: ${{ steps.pagine.outputs.base_url }}
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-      - id: pubblica
-        uses: actions/deploy-pages@v5
       # GitHub ferma gli orari programmati dopo 60 giorni senza modifiche: ne registro una al mese
       - name: Tieni attivo l'aggiornamento
+        continue-on-error: true
         run: |
           mese=$(date -u +%Y-%m)
           if [ "$(cat script/attivo.txt 2>/dev/null)" != "$mese" ]; then
@@ -54,3 +47,27 @@ jobs:
             git commit -m "Aggiornamento automatico attivo"
             git push
           fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # Lavoro separato: subito dopo il caricamento GitHub può non trovare ancora il pacchetto
+  pubblica:
+    needs: prepara
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.primo.outputs.page_url || steps.secondo.outputs.page_url }}
+    steps:
+      - name: Attendi il pacchetto
+        run: sleep 15
+      - id: primo
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Attendi prima di riprovare
+        if: steps.primo.outcome == 'failure'
+        run: sleep 60
+      - id: secondo
+        if: steps.primo.outcome == 'failure'
+        uses: actions/deploy-pages@v5
